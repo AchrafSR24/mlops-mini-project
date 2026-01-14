@@ -1,4 +1,4 @@
-**🚀 MLOps Mini Project – End-to-End Machine Learning Pipeline**
+# 🚀 MLOps Mini Project – End-to-End Machine Learning Pipeline
 # 📌 Overview
 
 This project implements a complete MLOps lifecycle for a machine learning model, from data ingestion to training, optimization, deployment, monitoring, and automated retraining.
@@ -101,7 +101,7 @@ Launch ZenML retrain pipeline
 
 🚀 How to Run the Project Locally
 # 🔧 1. Clone the repository
-git clone https://github.com/<YOUR_USERNAME>/mlops-mini-project.git
+git clone https://github.com/AchrafSR24/mlops-mini-project.git
 cd mlops-mini-project
 
 # 📦 2. Install dependencies
@@ -177,3 +177,4 @@ MLOps / Data Science Project
 # 📜 License
 
 This project is for educational and academic purposes.
+
