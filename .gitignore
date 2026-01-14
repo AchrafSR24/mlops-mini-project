@@ -1,2 +1,27 @@
 /data/raw/breast_cancer.csv
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# ZenML / MLflow
+mlruns/
+zenml/
+artifacts/
+
+# Data
+data/raw/
+data/processed/
+
+# Models
+*.pkl
+*.joblib
+
+# Docker
+*.log
+
+# OS
+.DS_Store
 

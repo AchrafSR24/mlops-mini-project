@@ -1,0 +1,5 @@
+rules:
+  - changes:
+      - data/**
+      - steps/**
+      - pipelines/**

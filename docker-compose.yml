@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  zenml:
+    image: zenmldocker/zenml-server:0.93.0
+    ports:
+      - "8237:8237"
+    environment:
+      - ZENML_SERVER_DEPLOYMENT_TYPE=LOCAL
+    volumes:
+      - zenml_data:/zenml
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./mlruns:/mlflow/mlruns
+  
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Console Web
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+
+  trainer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    depends_on:
+      - mlflow
+      - zenml
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - ZENML_SERVER_URL=http://zenml:8237
+    volumes:
+      - .:/app
+
+volumes:
+  zenml_data:
+  minio_data:
+

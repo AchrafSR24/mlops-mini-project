@@ -1,0 +1,8 @@
+# steps/ingest_data.py
+import pandas as pd
+from zenml import step
+
+@step
+def ingest_data() -> pd.DataFrame:
+    df = pd.read_csv("data/raw/breast_cancer.csv")
+    return df
